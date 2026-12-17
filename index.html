@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMX Mining</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at top,#20265c,#080b1c 65%);
+color:white;font-family:Arial,sans-serif;text-align:center;
+min-height:100vh;padding:22px 16px;
+}
+h1{color:#56dcff;font-size:32px;letter-spacing:3px}
+.sub{color:#b5c7ef}
+.coin{
+width:155px;height:155px;border-radius:50%;
+margin:35px auto 20px;
+background:linear-gradient(135deg,#fff0a6,#d49b21,#fff0a6);
+box-shadow:0 0 25px #ffce45,0 0 60px #348fff;
+display:flex;align-items:center;justify-content:center;
+color:#18214b;font-size:38px;font-weight:bold;
+border:5px solid #ffe7a0;
+}
+.balance{font-size:32px;font-weight:bold;color:#ffe18b}
+button{
+border:0;border-radius:30px;padding:16px 35px;
+font-size:18px;font-weight:bold;color:#07152b;
+background:linear-gradient(90deg,#4ce5ff,#b9f5ff);
+box-shadow:0 0 20px #31cfff;margin:20px 0;
+}
+.panel{
+background:#ffffff12;border:1px solid #ffffff25;
+border-radius:18px;padding:18px;margin:15px auto;
+max-width:400px;
+}
+.info{display:flex;justify-content:space-between;margin:12px 0}
+nav{display:flex;justify-content:space-around;margin-top:30px;color:#65dfff}
+</style>
+</head>
+<body>
+<h1>HAMX MINING</h1>
+<div class="sub">MINE • EARN • GROW</div>
+
+<div class="coin">HAMX</div>
+
+<div class="sub">YOUR BALANCE</div>
+<div class="balance" id="balance">0 HAMX</div>
+
+<div class="panel">
+<div class="info"><span>Mining status</span><b id="status">Ready</b></div>
+<div class="info"><span>Mining speed</span><b>1 HAMX / hour</b></div>
+<button onclick="startMining()">START MINING</button>
+<div id="timer">Press to start</div>
+</div>
+
+<div class="panel">
+<h3>HAMX COMMUNITY</h3>
+<p>Invite friends • Earn rewards • Grow together</p>
+</div>
+
+<nav>
+<span>Home</span>
+<span>Mining</span>
+<span>Rewards</span>
+<span>Wallet</span>
+</nav>
+
+<script>
+let balance=0;
+let active=false;
+let startTime=0;
+
+function startMining(){
+if(active)return;
+active=true;
+startTime=Date.now();
+document.getElementById("status").textContent="Mining";
+document.getElementById("timer").textContent="Mining in progress";
+}
+
+setInterval(()=>{
+if(!active)return;
+let hours=(Date.now()-startTime)/3600000;
+balance=hours;
+document.getElementById("balance").textContent=balance.toFixed(4)+" HAMX";
+},1000);
+</script>
+</body>
+</html>
