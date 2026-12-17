@@ -86,6 +86,13 @@ let hours=(Date.now()-startTime)/3600000;
 balance=hours;
 document.getElementById("balance").textContent=balance.toFixed(4)+" HAMX";
 },1000);
+</script><div id="ton-connect"></div>
+
+<script>
+const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+  manifestUrl: 'https://saidmokraj.github.io/HAMX_Mining_/tonconnect-manifest.json',
+  buttonRootId: 'ton-connect'
+});
 </script>
 </body>
 </html>
