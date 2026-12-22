@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06132d">
+<title>HAMX Mining</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#102c60 0%,#06132d 45%,#020712 100%);color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 14px;background:linear-gradient(145deg,#06132d,#0b2b5b,#06132d);border-bottom:2px solid #e8b936;box-shadow:0 5px 30px #007bff35}
+.logo-img{width:145px;height:145px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 18px #e8b936);border-radius:50%}
+.logo{font-size:36px;font-weight:900;color:#ffd95b;letter-spacing:4px;text-shadow:0 0 18px #e8b936}
+header p{color:#cbdcff;letter-spacing:4px;font-size:12px}
+#walletStatus{font-size:12px;color:#dceaff;margin:12px 0}
+#tonConnect{display:flex;justify-content:center;margin-top:12px}
+.container{max-width:650px;margin:auto;padding:12px}
+.card{background:linear-gradient(145deg,#0c2a59,#06152f 65%,#020b1d);border:1px solid #d9ad37;border-radius:19px;padding:19px 16px;margin:14px 0;text-align:center;box-shadow:0 0 17px #087cff28,inset 0 0 15px #1c66b322}
+h2{color:#ffda65;font-size:18px;margin:5px 0 15px}
+.balance{font-size:35px;color:#ffd34e;font-weight:900;text-shadow:0 0 15px #e9b52c;overflow-wrap:anywhere}
+.small{font-size:12px;color:#bfd4f3;line-height:1.7}
+button{background:linear-gradient(110deg,#d99d18,#ffe879);color:#07152d;border:1px solid #fff0a0;border-radius:12px;padding:14px;font-size:13px;font-weight:900;width:100%;margin-top:10px;cursor:pointer;box-shadow:0 0 12px #e9b52c45}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:linear-gradient(120deg,#103d78,#071a38);color:#ffda65;border:1px solid #d6a932}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0}
+nav button{font-size:10px;padding:12px 2px;margin:0;background:linear-gradient(145deg,#123c76,#07152d);color:#ffda65;border:1px solid #b98d2d}
+.status{padding:12px;border-radius:10px;background:#06132a;border:1px solid #426da8;margin:12px 0;color:#f2d36f;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.address{font-size:11px;color:#dceaff;overflow-wrap:anywhere;word-break:break-all;line-height:1.7;text-align:left}
+.progress{height:13px;background:#020817;border:1px solid #5479a9;border-radius:20px;overflow:hidden;margin:17px 0}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#087cff,#ffd94e);box-shadow:0 0 12px #ffdb56;transition:width .5s}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature{min-height:75px;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,#12417f,#06152e);border:1px solid #d7ad40;border-radius:15px;color:#fff;font-size:14px;font-weight:bold;padding:12px 5px;cursor:pointer;box-shadow:0 0 12px #087cff25}
+.feature span{font-size:23px}
+.reward-banner{background:linear-gradient(110deg,#143d76,#07152d);border:1px solid #e8bd45;border-radius:15px;padding:17px;margin:15px 0;text-align:center;color:#ffdc68;font-weight:bold;cursor:pointer}
+.task{background:linear-gradient(120deg,#102e5c,#06152c);border:1px solid #8c7135;padding:15px;border-radius:13px;margin:12px 0;text-align:left}
+.task-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.points{color:#ffda55;font-weight:900;white-space:nowrap;font-size:13px}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.social-link{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;text-align:center;padding:13px 7px;border:1px solid #b78e36;border-radius:12px;background:#081a37;color:#ffda65;font-weight:bold;font-size:12px}
+.social-link svg{width:25px;height:25px;flex-shrink:0;fill:currentColor}
+.hidden{display:none!important}
+footer{text-align:center;color:#a9c5e8;padding:22px;font-size:12px;border-top:1px solid #98772d;margin-top:20px;line-height:1.8}
+.note{font-size:11px;color:#b5c9e3;line-height:1.6}
+.profile-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #e8bd45;box-shadow:0 0 18px #e8bd4560;margin:8px auto;display:block;background:#102c60}
+.profile-name{color:#ffda65;font-size:20px;font-weight:900}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #d9ad37;border-radius:13px;background:#020817;box-shadow:0 0 16px #087cff28}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.advertiser-card{background:linear-gradient(145deg,#102e5c,#06152c);border:1px solid #d9ad37;border-radius:14px;padding:16px;margin-top:12px}
+.advertiser-link{display:inline-block;text-decoration:none;text-align:center;background:linear-gradient(110deg,#d99d18,#ffe879);color:#07152d;border:1px solid #fff0a0;border-radius:12px;padding:13px 18px;font-size:13px;font-weight:900;margin-top:10px}
+@media(max-width:380px){
+.logo-img{width:125px;height:125px}
+.logo{font-size:29px}
+.balance{font-size:28px}
+.feature{font-size:12px}
+nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header>
+<img class="logo-img" src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png" alt="HAMX Logo">
+<div class="logo">HAMX MINING</div>
+<p>MINE • EARN • GROW</p>
+<div id="walletStatus">Wallet not connected</div>
+<div id="tonConnect"></div>
+</header>
+
+<div class="container">
+<nav>
+<button data-page="home">HOME</button>
+<button data-page="rewards">REWARDS</button>
+<button data-page="tasks">TASKS</button>
+<button data-page="invite">INVITE</button>
+<button data-page="advertise">ADVERTISE</button>
+<button data-page="profile">PROFILE</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>💎 YOUR HAMX BALANCE</h2>
+<div class="balance" id="balance">0.0000</div>
+<p class="small">HAMX MINING BALANCE</p>
+<div class="status">DEMO BALANCE • NOT WITHDRAWABLE</div>
+</div>
+
+<div class="card">
+<h2>⛏️ MINING NOW</h2>
+<div id="timer" class="balance">24:00:00</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="small">MINING RATE: 100 HAMX / 24 HOURS</p>
+<button id="mineButton" type="button">⛏ START MINING</button>
+<p class="small" id="mineStatus">Ready to start mining</p>
+<div id="appMessage" class="status">Mining is ready.</div>
+</div>
+
+<div class="card" id="promotionalVideo">
+<h2>🎬 HAMX PROMOTIONAL VIDEO</h2>
+<p class="small">Discover HAMX Mining and our community.</p>
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/HHY2kEzarvo" title="HAMX Mining Promotional Video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<p class="note">Video provided by the official HAMX project.</p>
+</div>
+
+<div class="features">
+<div class="feature" data-page="home"><span>⛏️</span> Mining</div>
+<div class="feature" data-scroll="walletCard"><span>👛</span> Wallet</div>
+<div class="feature" data-page="rewards"><span>🏆</span> Rewards</div>
+<div class="feature" data-page="tasks"><span>📋</span> Daily Tasks</div>
+<div class="feature" data-page="invite"><span>👥</span> Invite Friends</div>
+<div class="feature" data-page="profile"><span>👤</span> My Profile</div>
+<div class="feature" id="helpButton"><span>❓</span> Help</div>
+</div>
+
+<div class="card">
+<h2>⭐ YOUR TASK POINTS</h2>
+<div class="balance" id="pointsBalance">0</div>
+<p class="small">POINTS EARNED FROM COMPLETED TASKS</p>
+<div class="status">Community tasks: rewards vary by task</div>
+</div>
+
+<div class="card" id="walletCard">
+<h2>👛 TON WALLET</h2>
+<p class="small">Connect your Tonkeeper wallet securely using TON Connect.</p>
+<div id="walletInfo" class="status">No wallet connected</div>
+<p class="small">Your recovery phrase and private key are never required.</p>
+</div>
+
+<div class="card" id="tokenCard">
+<h2>💎 OFFICIAL HAMX TOKEN</h2>
+<img class="profile-photo" src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png" alt="HAMX Token Logo">
+<div class="profile-name">HAMX</div>
+<p class="small">Official HAMX Jetton on TON blockchain</p>
+<div class="status"><b>JETTON MASTER ADDRESS</b><div class="address" id="jettonAddress"></div></div>
+<button class="secondary" id="copyTokenAddress">COPY TOKEN ADDRESS</button>
+<button class="secondary" id="viewTokenButton">VIEW TOKEN ON TONVIEWER</button>
+<p class="note">The address identifies the HAMX token contract. The app does not yet read real Jetton balances or perform token transfers.</p>
+</div>
+
+<div class="card">
+<h2>🔐 WALLET ACTIVATION</h2>
+<div class="balance" style="font-size:27px">0.05 TON</div>
+<p class="small">One-time wallet activation fee.</p>
+<div class="status">Payment is disabled until a secure server verifies the real TON transaction.</div>
+<button disabled>ACTIVATION • SERVER SETUP REQUIRED</button>
+</div>
+
+<div class="card">
+<h2>💎 WITHDRAWAL</h2>
+<div class="balance" style="font-size:27px">10,000 HAMX</div>
+<p class="small">Minimum withdrawal threshold.</p>
+<div class="status">Requires at least 3,000 real HAMX in your TON wallet continuously for 48 hours. Secure server verification is required.</div>
+<button disabled>WITHDRAW • COMING SOON</button>
+</div>
+
+<div class="reward-banner" data-page="tasks">🎁 COMPLETE TASKS<br>EARN POINTS PER TASK</div>
+</section>
+
+<section id="tasks" class="hidden">
+<div class="card">
+<h2>📋 COMMUNITY TASKS</h2>
+<p class="small">Open an official channel, then claim the demo task reward. Each task can be claimed once on this device. YouTube and Telegram tasks reward 5 demo points each.</p>
+<div id="socialTasks"></div>
+<div class="status">Opening a link does not prove that you followed or subscribed. Real verification requires a backend server.</div>
+</div>
+<div class="card">
+<h2>📢 ADVERTISING TASKS</h2>
+<div class="task">
+<div class="task-head"><b>Sponsored ads</b><span class="points">Reward varies</span></div>
+<p class="small">Advertising rewards require confirmation from a supported provider.</p>
+<button class="secondary" disabled>ADS • PROVIDER INTEGRATION REQUIRED</button>
+</div>
+</div>
+</section>
+
+<section id="rewards" class="hidden">
+<div class="card">
+<h2>🏆 HAMX REWARDS</h2>
+<div class="balance" id="rewardsPoints">0</div>
+<p class="small">TOTAL TASK POINTS</p>
+<div class="task">🎁 Daily Mining Rewards <span class="points">100 HAMX / 24h</span></div>
+<div class="task">⭐ Community Rewards <span class="points">5–20 demo points / task</span></div>
+<div class="task">🏅 Special Event Rewards <span class="points">Coming soon</span></div>
+<div class="status">Demo points and mining balance are stored locally on this device. Secure server accounts are required for withdrawals.</div>
+</div>
+</section>
+
+<section id="invite" class="hidden">
+<div class="card">
+<h2>👥 INVITE FRIENDS</h2>
+<p>Grow the HAMX community!</p>
+<p class="small">Referral tracking and rewards will be activated after server integration.</p>
+<button id="shareButton">SHARE HAMX</button>
+<div id="inviteStatus" class="status">Invite your friends to HAMX Mining.</div>
+</div>
+</section>
+
+<section id="advertise" class="hidden">
+<div class="card">
+<h2>📢 ADVERTISE WITH HAMX</h2>
+<p class="small">Promote your project, business, product or service to the HAMX Mining community.</p>
+<div class="advertiser-card">
+<h3 style="color:#ffda65">Become an HAMX Advertiser</h3>
+<p class="small">Contact the HAMX team to discuss advertisement placement, campaign duration and pricing.</p>
+<a class="advertiser-link" href="https://t.me/HAMX_Mining_Official" target="_blank" rel="noopener">CONTACT HAMX TEAM</a>
+</div>
+<div class="status">Advertising requests are handled by the HAMX team. Online payments, advertiser accounts, campaign statistics and automatic ad delivery are not activated yet.</div>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="card">
+<h2>👑 HAMX PROJECT PROFILE</h2>
+<img id="profilePhoto" class="profile-photo" src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png" alt="HAMX Official Logo">
+<div id="profileName" class="profile-name">HAMX</div>
+<p class="small" id="profileUsername">Founder: Hannibal Saim</p>
+<div class="status" id="profileStatus">Official HAMX Mining Project Profile.</div>
+<button class="secondary" data-page="home">BACK TO HOME</button>
+</div>
+</section>
+
+<section id="community">
+<div class="card">
+<h2>🌐 OFFICIAL HAMX COMMUNITY</h2>
+<p class="small">Follow our official channels for news and announcements.</p>
+<div class="social-grid">
+<a class="social-link" href="https://t.me/+1JTdpUQ2lnBlNDE0" target="_blank" rel="noopener">TELEGRAM</a>
+<a class="social-link" href="https://www.youtube.com/@HANNIBALSAIM" target="_blank" rel="noopener">YOUTUBE</a>
+<a class="social-link" href="https://x.com/HAMX_Mining" target="_blank" rel="noopener">X / TWITTER</a>
+<a class="social-link" href="https://www.instagram.com/hamxmining2026/" target="_blank" rel="noopener">INSTAGRAM</a>
+<a class="social-link" href="https://www.facebook.com/share/1een2j5Sf6/" target="_blank" rel="noopener">FACEBOOK</a>
+</div>
+</div>
+</section>
+</div>
+
+<footer>HAMX MINING NETWORK<br>SECURE • SIMPLE • COMMUNITY<br>© HAMX</footer>
+
+<script>
+"use strict";
+
+const HAMX_JETTON_MASTER="EQBh9rg31lenpA6wAPerz1S9qQMGIP9578ZewtYykFhPIXx1";
+const HAMX_TOKEN_EXPLORER="https://tonviewer.com/"+HAMX_JETTON_MASTER;
+const HAMX_PRIVATE_TELEGRAM="https://t.me/+1JTdpUQ2lnBlNDE0";
+const telegramApp=window.Telegram?.WebApp||null;
+
+if(telegramApp){
+try{telegramApp.ready();telegramApp.expand();}
+catch(error){console.log("Telegram initialization:",error);}
+}
+
+/* One reliable handler for all Telegram links */
+function openTelegramLink(url){
+try{
+if(telegramApp&&typeof telegramApp.openTelegramLink==="function"){
+telegramApp.openTelegramLink(url);
+return true;
+}
+}catch(error){
+console.warn("Telegram WebApp link error:",error);
+}
+try{
+window.location.href=url;
+return true;
+}catch(error){
+console.error("Could not open Telegram link:",error);
+return false;
+}
+}
+
+/* Catch Telegram links in COMMUNITY and ADVERTISE */
+document.addEventListener("click",function(event){
+const target=event.target;
+if(!target||typeof target.closest!=="function")return;
+const link=target.closest('a[href*="t.me/"]');
+if(!link)return;
+event.preventDefault();
+openTelegramLink(link.href);
+},true);
+
+function loadTelegramProfile(){
+const photo=document.getElementById("profilePhoto");
+const name=document.getElementById("profileName");
+const username=document.getElementById("profileUsername");
+const status=document.getElementById("profileStatus");
+photo.src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png";
+photo.alt="HAMX Official Logo";
+photo.style.display="block";
+name.textContent="HAMX";
+username.textContent="Founder: Hannibal Saim";
+status.textContent="Official HAMX Mining Project Profile.";
+}
+
+function setupTokenCard(){
+document.getElementById("jettonAddress").textContent=HAMX_JETTON_MASTER;
+document.getElementById("copyTokenAddress").addEventListener("click",async()=>{
+try{
+await navigator.clipboard.writeText(HAMX_JETTON_MASTER);
+alert("HAMX token address copied.");
+}catch(error){
+window.prompt("Copy HAMX token address:",HAMX_JETTON_MASTER);
+}
+});
+document.getElementById("viewTokenButton").addEventListener("click",()=>{
+window.open(HAMX_TOKEN_EXPLORER,"_blank","noopener");
+});
+}
+
+const DAILY_REWARD=100;
+const CYCLE_MS=24*60*60*1000;
+const DEFAULT_TASK_REWARD=20;
+
+const STORAGE={
+balance:"hamx_balance",
+start:"hamx_start",
+end:"hamx_end",
+base:"hamx_base",
+points:"hamx_task_points",
+claimed:"hamx_claimed_tasks"
+};
+
+function storageGet(key){
+try{return localStorage.getItem(key);}
+catch(error){return null;}
+}
+function storageSet(key,value){
+try{return localStorage.setItem(key,String(value)),true;}
+catch(error){return false;}
+}
+function readNumber(key,fallback=0){
+const value=Number(storageGet(key));
+return Number.isFinite(value)&&value>=0?value:fallback;
+}
+function readClaimed(){
+try{
+const value=JSON.parse(storageGet(STORAGE.claimed)||"[]");
+return Array.isArray(value)?value:[];
+}catch(error){return [];}
+}
+
+let balance=readNumber(STORAGE.balance);
+let miningStart=readNumber(STORAGE.start);
+let miningEnd=readNumber(STORAGE.end);
+let points=readNumber(STORAGE.points);
+let claimedTasks=readClaimed();
+let openedTasks=[];
+
+const tasks=[
+{id:"telegram",name:"Join the Telegram Channel",url:HAMX_PRIVATE_TELEGRAM,icon:"✈️",reward:5},
+{id:"youtube",name:"Subscribe to the YouTube Channel",url:"https://www.youtube.com/@HANNIBALSAIM",icon:"▶️",reward:5},
+{id:"youtube_video",name:"Watch the HAMX YouTube Video",url:"https://youtu.be/HHY2kEzarvo",icon:"🎬",reward:5},
+{id:"x",name:"Follow HAMX on X",url:"https://x.com/HAMX_Mining",icon:"𝕏",reward:20},
+{id:"instagram",name:"Follow Instagram",url:"https://www.instagram.com/hamxmining2026/",icon:"📸",reward:20},
+{id:"facebook",name:"Follow Facebook",url:"https://www.facebook.com/share/1een2j5Sf6/",icon:"f",reward:20}
+];
+
+function showMessage(message){
+document.getElementById("appMessage").textContent=message;
+}
+function save(){
+storageSet(STORAGE.balance,balance);
+storageSet(STORAGE.points,points);
+storageSet(STORAGE.claimed,JSON.stringify(claimedTasks));
+}
+function show(id){
+["home","rewards","tasks","invite","advertise","profile"].forEach(section=>{
+document.getElementById(section).classList.toggle("hidden",section!==id);
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderTasks(){
+const root=document.getElementById("socialTasks");
+root.innerHTML="";
+tasks.forEach(task=>{
+const claimed=claimedTasks.includes(task.id);
+const opened=openedTasks.includes(task.id);
+const box=document.createElement("div");
+box.className="task";
+
+const title=document.createElement("div");
+title.className="task-head";
+const name=document.createElement("b");
+name.textContent=task.icon+" "+task.name;
+const reward=document.createElement("span");
+reward.className="points";
+reward.textContent=claimed?"COMPLETED":"+"+task.reward+" POINTS";
+title.append(name,reward);
+
+const open=document.createElement("button");
+open.className="secondary";
+open.textContent="OPEN OFFICIAL CHANNEL";
+open.disabled=claimed;
+open.addEventListener("click",()=>{
+if(!openedTasks.includes(task.id))openedTasks.push(task.id);
+if(task.url.includes("t.me/")){
+openTelegramLink(task.url);
+}else{
+window.open(task.url,"_blank","noopener");
+}
+renderTasks();
+});
+
+const claim=document.createElement("button");
+claim.textContent=claimed?"REWARD CLAIMED":"CLAIM +"+task.reward+" POINTS";
+claim.disabled=claimed||!opened;
+claim.addEventListener("click",()=>claimTask(task.id));
+
+box.append(title,open,claim);
+root.appendChild(box);
+});
+}
+
+function claimTask(id){
+if(claimedTasks.includes(id)||!openedTasks.includes(id))return;
+const task=tasks.find(item=>item.id===id);
+if(!task)return;
+claimedTasks.push(id);
+points+=Number(task.reward||DEFAULT_TASK_REWARD);
+save();
+updatePoints();
+renderTasks();
+}
+
+function updatePoints(){
+document.getElementById("pointsBalance").textContent=points.toLocaleString();
+document.getElementById("rewardsPoints").textContent=points.toLocaleString();
+}
+
+function update(){
+const now=Date.now();
+
+if(miningStart>0&&miningEnd>miningStart&&now<miningEnd){
+const elapsed=Math.max(0,Math.min(CYCLE_MS,now-miningStart));
+const base=readNumber(STORAGE.base,balance);
+balance=base+(elapsed/CYCLE_MS)*DAILY_REWARD;
+const remaining=Math.max(0,Math.floor((miningEnd-now)/1000));
+const h=String(Math.floor(remaining/3600)).padStart(2,"0");
+const m=String(Math.floor((remaining%3600)/60)).padStart(2,"0");
+const s=String(remaining%60).padStart(2,"0");
+
+document.getElementById("timer").textContent=h+":"+m+":"+s;
+document.getElementById("bar").style.width=(elapsed/CYCLE_MS*100)+"%";
+document.getElementById("mineStatus").textContent="Mining active • 100 HAMX per 24 hours";
+document.getElementById("mineButton").disabled=true;
+showMessage("Mining is running. Your demo balance is increasing.");
+
+}else if(miningEnd>0&&now>=miningEnd){
+const base=readNumber(STORAGE.base,balance);
+balance=base+DAILY_REWARD;
+miningStart=0;
+miningEnd=0;
+storageSet(STORAGE.start,0);
+storageSet(STORAGE.end,0);
+storageSet(STORAGE.base,balance);
+
+document.getElementById("timer").textContent="Completed";
+document.getElementById("bar").style.width="100%";
+document.getElementById("mineStatus").textContent="Daily mining completed • 100 HAMX earned";
+document.getElementById("mineButton").disabled=false;
+showMessage("Daily mining completed. You earned 100 demo HAMX.");
+
+}else{
+document.getElementById("timer").textContent="24:00:00";
+document.getElementById("bar").style.width="0%";
+document.getElementById("mineStatus").textContent="Ready to start mining";
+document.getElementById("mineButton").disabled=false;
+if(!miningEnd)showMessage("Ready. Press START MINING to begin.");
+}
+
+document.getElementById("balance").textContent=balance.toFixed(4);
+save();
+}
+
+function startMining(){
+try{
+if(miningEnd>0&&Date.now()<miningEnd){
+showMessage("Mining is already active.");
+return;
+}
+balance=readNumber(STORAGE.balance,balance);
+miningStart=Date.now();
+miningEnd=miningStart+CYCLE_MS;
+storageSet(STORAGE.base,balance);
+storageSet(STORAGE.start,miningStart);
+storageSet(STORAGE.end,miningEnd);
+update();
+showMessage("Mining started successfully. 100 HAMX over 24 hours.");
+}catch(error){
+console.error("Mining error:",error);
+showMessage("Mining could not start. Please refresh the page.");
+}
+}
+
+function shareProject(){
+const user=telegramApp?.initDataUnsafe?.user;
+const referralId=user?.id?"ref_"+String(user.id):"community";
+const inviteLink="https://t.me/HAMX_Mining_Bot?start="+encodeURIComponent(referralId);
+const message="Join HAMX Mining! Mine and earn HAMX rewards.";
+const shareUrl="https://t.me/share/url?url="+encodeURIComponent(inviteLink)+"&text="+encodeURIComponent(message);
+const status=document.getElementById("inviteStatus");
+
+if(telegramApp&&typeof telegramApp.openTelegramLink==="function"){
+openTelegramLink(shareUrl);
+status.textContent="Choose a Telegram contact to share your HAMX invitation.";
+return;
+}
+if(navigator.share){
+navigator.share({title:"HAMX Mining",text:message,url:inviteLink}).catch(error=>{
+if(error.name!=="AbortError")status.textContent="Sharing was cancelled or unavailable.";
+});
+}else{
+window.prompt("Copy your HAMX invitation link:",inviteLink);
+}
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+button.addEventListener("click",()=>show(button.dataset.page));
+});
+
+document.querySelectorAll("[data-scroll]").forEach(button=>{
+button.addEventListener("click",()=>{
+const target=document.getElementById(button.dataset.scroll);
+if(target)target.scrollIntoView({behavior:"smooth"});
+});
+});
+
+document.getElementById("mineButton").addEventListener("click",startMining);
+document.getElementById("shareButton").addEventListener("click",shareProject);
+document.getElementById("helpButton").addEventListener("click",()=>{
+alert("HAMX Help Center: Official support details will be added here.");
+});
+
+let connector=null;
+
+function setupTonConnect(){
+const status=document.getElementById("walletStatus");
+const info=document.getElementById("walletInfo");
+
+if(!window.TON_CONNECT_UI){
+status.textContent="TON Connect unavailable. Mining can still work.";
+return;
+}
+
+try{
+connector=new TON_CONNECT_UI.TonConnectUI({
+manifestUrl:"https://hannibalsaim.github.io/HAMX_Mining_/tonconnect_manifest.json",
+buttonRootId:"tonConnect"
+});
+
+connector.onStatusChange(wallet=>{
+if(wallet&&wallet.account){
+const address=wallet.account.address;
+status.textContent="Wallet connected: "+address.slice(0,8)+"...";
+info.textContent="Connected: "+address.slice(0,12)+"...";
+}else{
+status.textContent="Wallet not connected";
+info.textContent="No wallet connected";
+}
+});
+
+}catch(error){
+console.error("TON Connect error:",error);
+status.textContent="Wallet connection unavailable. Mining can still work.";
+}
+}
+
+function initializeApp(){
+loadTelegramProfile();
+setupTokenCard();
+renderTasks();
+updatePoints();
+update();
+setupTonConnect();
+setInterval(update,1000);
+}
+
+initializeApp();
+</script>
+</body>
+</html>
