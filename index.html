@@ -1,0 +1,243 @@
+function setupAdsGram(){
+const status=document.getElementById("adsGramStatus");
+if(!window.Adsgram||typeof window.Adsgram.init!=="function"){
+status.textContent="AdsGram SDK did not load. Please refresh and try again.";
+return;
+}
+try{
+adsgramController=window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID});
+status.textContent="AdsGram connected. An ad will appear when inventory is available.";
+}catch(error){
+console.error("AdsGram initialization error:",error);
+status.textContent="AdsGram could not initialize. Check that 67437 is the correct Reward Block ID.";
+}
+}
+
+async function showAdsGramAd(){
+const button=document.getElementById("showAdsGram");
+const status=document.getElementById("adsGramStatus");
+const lastReward=readNumber(ADSGRAM_LAST_REWARD_KEY);
+const remaining=24*60*60*1000-(Date.now()-lastReward);
+if(lastReward>0&&remaining>0){
+const hours=Math.ceil(remaining/3600000);
+status.textContent="You already received today's AdsGram demo reward. Try again in about "+hours+" hour(s).";
+return;
+}
+if(!adsgramController){
+setupAdsGram();
+if(!adsgramController){
+status.textContent="AdsGram is unavailable right now. No points were added.";
+return;
+}
+}
+button.disabled=true;
+button.textContent="LOADING AD...";
+status.textContent="Please watch the advertisement until the end.";
+try{
+await adsgramController.show();
+points+=5;
+storageSet(ADSGRAM_LAST_REWARD_KEY,Date.now());
+save();
+updatePoints();
+status.textContent="Ad completed. +5 demo points added successfully.";
+}catch(error){
+console.warn("AdsGram ad was not completed:",error);
+status.textContent="No reward: the ad was skipped, unavailable, or did not finish.";
+}finally{
+button.disabled=false;
+button.textContent="▶ WATCH ADSGRAM AD";
+}
+}
+
+function updateDailyCheckin(){
+const button=document.getElementById("dailyCheckin");
+const status=document.getElementById("dailyTaskStatus");
+const last=readNumber(DAILY_CHECKIN_KEY);
+const remaining=24*60*60*1000-(Date.now()-last);
+if(last>0&&remaining>0){
+button.disabled=true;
+const hours=Math.floor(remaining/3600000);
+const minutes=Math.floor((remaining%3600000)/60000);
+status.textContent="Already claimed. Next check-in in "+hours+"h "+minutes+"m.";
+}else{
+button.disabled=false;
+status.textContent="Your daily check-in is ready.";
+}
+}
+
+function claimDailyCheckin(){
+const last=readNumber(DAILY_CHECKIN_KEY);
+if(last>0&&Date.now()-last<24*60*60*1000){
+updateDailyCheckin();
+return;
+}
+points+=DAILY_CHECKIN_REWARD;
+storageSet(DAILY_CHECKIN_KEY,Date.now());
+save();
+updatePoints();
+updateDailyCheckin();
+}
+
+function updatePoints(){
+document.getElementById("pointsBalance").textContent=points.toLocaleString();
+document.getElementById("rewardsPoints").textContent=points.toLocaleString();
+}
+
+function update(){
+const now=Date.now();
+
+if(miningStart>0&&miningEnd>miningStart&&now<miningEnd){
+const elapsed=Math.max(0,Math.min(CYCLE_MS,now-miningStart));
+const base=readNumber(STORAGE.base,balance);
+balance=base+(elapsed/CYCLE_MS)*DAILY_REWARD;
+const remaining=Math.max(0,Math.floor((miningEnd-now)/1000));
+const h=String(Math.floor(remaining/3600)).padStart(2,"0");
+const m=String(Math.floor((remaining%3600)/60)).padStart(2,"0");
+const s=String(remaining%60).padStart(2,"0");
+
+document.getElementById("timer").textContent=h+":"+m+":"+s;
+document.getElementById("bar").style.width=(elapsed/CYCLE_MS*100)+"%";
+document.getElementById("mineStatus").textContent="Mining active • 100 HAMX per 24 hours";
+document.getElementById("mineButton").disabled=true;
+showMessage("Mining is running. Your demo balance is increasing.");
+
+}else if(miningEnd>0&&now>=miningEnd){
+const base=readNumber(STORAGE.base,balance);
+balance=base+DAILY_REWARD;
+miningStart=0;
+miningEnd=0;
+storageSet(STORAGE.start,0);
+storageSet(STORAGE.end,0);
+storageSet(STORAGE.base,balance);
+
+document.getElementById("timer").textContent="Completed";
+document.getElementById("bar").style.width="100%";
+document.getElementById("mineStatus").textContent="Daily mining completed • 100 HAMX earned";
+document.getElementById("mineButton").disabled=false;
+showMessage("Daily mining completed. You earned 100 demo HAMX.");
+
+}else{
+document.getElementById("timer").textContent="24:00:00";
+document.getElementById("bar").style.width="0%";
+document.getElementById("mineStatus").textContent="Ready to start mining";
+document.getElementById("mineButton").disabled=false;
+if(!miningEnd)showMessage("Ready. Press START MINING to begin.");
+}
+
+document.getElementById("balance").textContent=balance.toFixed(4);
+save();
+}
+
+function startMining(){
+try{
+if(miningEnd>0&&Date.now()<miningEnd){
+showMessage("Mining is already active.");
+return;
+}
+balance=readNumber(STORAGE.balance,balance);
+miningStart=Date.now();
+miningEnd=miningStart+CYCLE_MS;
+storageSet(STORAGE.base,balance);
+storageSet(STORAGE.start,miningStart);
+storageSet(STORAGE.end,miningEnd);
+update();
+showMessage("Mining started successfully. 100 HAMX over 24 hours.");
+}catch(error){
+console.error("Mining error:",error);
+showMessage("Mining could not start. Please refresh the page.");
+}
+}
+
+function shareProject(){
+const user=telegramApp?.initDataUnsafe?.user;
+const referralId=user?.id?"ref_"+String(user.id):"community";
+const inviteLink="https://t.me/HAMX_Mining_Bot?start="+encodeURIComponent(referralId);
+const message="Join HAMX Mining! Mine and earn HAMX rewards.";
+const shareUrl="https://t.me/share/url?url="+encodeURIComponent(inviteLink)+"&text="+encodeURIComponent(message);
+const status=document.getElementById("inviteStatus");
+
+if(telegramApp&&typeof telegramApp.openTelegramLink==="function"){
+openTelegramLink(shareUrl);
+status.textContent="Choose a Telegram contact to share your HAMX invitation.";
+return;
+}
+
+if(navigator.share){
+navigator.share({title:"HAMX Mining",text:message,url:inviteLink}).catch(error=>{
+if(error.name!=="AbortError")status.textContent="Sharing was cancelled or unavailable.";
+});
+}else{
+window.prompt("Copy your HAMX invitation link:",inviteLink);
+}
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+button.addEventListener("click",()=>show(button.dataset.page));
+});
+
+document.querySelectorAll("[data-scroll]").forEach(button=>{
+button.addEventListener("click",()=>{
+const target=document.getElementById(button.dataset.scroll);
+if(target)target.scrollIntoView({behavior:"smooth"});
+});
+});
+
+document.getElementById("mineButton").addEventListener("click",startMining);
+document.getElementById("shareButton").addEventListener("click",shareProject);
+document.getElementById("showAdsGram").addEventListener("click",showAdsGramAd);
+document.getElementById("dailyCheckin").addEventListener("click",claimDailyCheckin);
+document.getElementById("helpButton").addEventListener("click",()=>{
+alert("HAMX Help Center: Official support details will be added here.");
+});
+
+let connector=null;
+
+function setupTonConnect(){
+const status=document.getElementById("walletStatus");
+const info=document.getElementById("walletInfo");
+
+if(!window.TON_CONNECT_UI){
+status.textContent="TON Connect unavailable. Mining can still work.";
+return;
+}
+
+try{
+connector=new TON_CONNECT_UI.TonConnectUI({
+manifestUrl:"https://hannibalsaim.github.io/HAMX_Mining_/tonconnect_manifest.json",
+buttonRootId:"tonConnect"
+});
+
+connector.onStatusChange(wallet=>{
+if(wallet&&wallet.account){
+const address=wallet.account.address;
+status.textContent="Wallet connected: "+address.slice(0,8)+"...";
+info.textContent="Connected: "+address.slice(0,12)+"...";
+}else{
+status.textContent="Wallet not connected";
+info.textContent="No wallet connected";
+}
+});
+
+}catch(error){
+console.error("TON Connect error:",error);
+status.textContent="Wallet connection unavailable. Mining can still work.";
+}
+}
+
+function initializeApp(){
+loadTelegramProfile();
+setupTokenCard();
+renderTasks();
+updatePoints();
+updateDailyCheckin();
+setupAdsGram();
+update();
+setupTonConnect();
+setInterval(update,1000);
+setInterval(updateDailyCheckin,60000);
+}
+
+initializeApp();
+</script>
+</body>
+</html>
