@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06132d">
+<title>HAMX Mining</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png">
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#102c60 0%,#06132d 45%,#020712 100%);color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px 14px;background:linear-gradient(145deg,#06132d,#0b2b5b,#06132d);border-bottom:2px solid #e8b936;box-shadow:0 5px 30px #007bff35}
+.top-tools{max-width:650px;margin:0 auto 15px;display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:8px}
+.top-tool{width:100%;min-height:55px;margin:0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(145deg,#ffe879,#d99d18);color:#071a38;border:2px solid #fff0a0;border-radius:13px;font-size:12px;font-weight:900;box-shadow:0 0 14px #e9b52c55}
+.top-tool .tool-icon{font-size:21px;line-height:1.1}
+.header-logo{display:flex;justify-content:center;align-items:center;min-width:0}
+.logo-img{width:115px;height:115px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 18px #e8b936);border-radius:50%}
+.logo{font-size:36px;font-weight:900;color:#ffd95b;letter-spacing:4px;text-shadow:0 0 18px #e8b936}
+header p{color:#cbdcff;letter-spacing:4px;font-size:12px}
+#walletStatus{font-size:12px;color:#dceaff;margin:12px 0}
+#tonConnect{display:flex;justify-content:center;margin-top:12px}
+.container{max-width:650px;margin:auto;padding:12px}
+.card{background:linear-gradient(145deg,#0c2a59,#06152f 65%,#020b1d);border:1px solid #d9ad37;border-radius:19px;padding:19px 16px;margin:14px 0;text-align:center;box-shadow:0 0 17px #087cff28,inset 0 0 15px #1c66b322}
+h2{color:#ffda65;font-size:18px;margin:5px 0 15px}
+.balance{font-size:35px;color:#ffd34e;font-weight:900;text-shadow:0 0 15px #e9b52c;overflow-wrap:anywhere}
+.small{font-size:12px;color:#bfd4f3;line-height:1.7}
+button{background:linear-gradient(110deg,#d99d18,#ffe879);color:#07152d;border:1px solid #fff0a0;border-radius:12px;padding:14px;font-size:13px;font-weight:900;width:100%;margin-top:10px;cursor:pointer;box-shadow:0 0 12px #e9b52c45}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:linear-gradient(120deg,#103d78,#071a38);color:#ffda65;border:1px solid #d6a932}
+nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0}
+nav button{font-size:10px;padding:12px 2px;margin:0;background:linear-gradient(145deg,#123c76,#07152d);color:#ffda65;border:1px solid #b98d2d}
+.status{padding:12px;border-radius:10px;background:#06132a;border:1px solid #426da8;margin:12px 0;color:#f2d36f;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.address{font-size:11px;color:#dceaff;overflow-wrap:anywhere;word-break:break-all;line-height:1.7;text-align:left}
+.address-short{font-size:13px;font-weight:900;color:#ffda65;letter-spacing:.3px;overflow-wrap:anywhere}
+.progress{height:13px;background:#020817;border:1px solid #5479a9;border-radius:20px;overflow:hidden;margin:17px 0}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#087cff,#ffd94e);box-shadow:0 0 12px #ffdb56;transition:width .5s}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature{min-height:75px;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,#12417f,#06152e);border:1px solid #d7ad40;border-radius:15px;color:#fff;font-size:14px;font-weight:bold;padding:12px 5px;cursor:pointer;box-shadow:0 0 12px #087cff25}
+.feature span{font-size:23px}
+.reward-banner{background:linear-gradient(110deg,#143d76,#07152d);border:1px solid #e8bd45;border-radius:15px;padding:17px;margin:15px 0;text-align:center;color:#ffdc68;font-weight:bold;cursor:pointer}
+.task{background:linear-gradient(120deg,#102e5c,#06152c);border:1px solid #8c7135;padding:15px;border-radius:13px;margin:12px 0;text-align:left}
+.task-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.points{color:#ffda55;font-weight:900;white-space:nowrap;font-size:13px}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.social-link{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;text-align:center;padding:13px 7px;border:1px solid #b78e36;border-radius:12px;background:#081a37;color:#ffda65;font-weight:bold;font-size:12px}
+.social-link svg{width:25px;height:25px;flex-shrink:0;display:block}
+.social-icon{width:23px;height:23px;flex:0 0 23px;display:inline-flex;align-items:center;justify-content:center}
+.social-icon svg{width:100%;height:100%;display:block}
+.social-link.youtube{border-color:#ff3434}
+.social-link.facebook{border-color:#1877f2}
+.social-link.telegram{border-color:#27a7e7}
+.social-link.instagram{border-color:#d94b91}
+.social-link.x-social{border-color:#777}
+.hidden{display:none!important}
+footer{text-align:center;color:#a9c5e8;padding:22px;font-size:12px;border-top:1px solid #98772d;margin-top:20px;line-height:1.8}
+.note{font-size:11px;color:#b5c9e3;line-height:1.6}
+.profile-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #e8bd45;box-shadow:0 0 18px #e8bd4560;margin:8px auto;display:block;background:#102c60}
+.token-logo{width:56px;height:56px;margin:5px auto;border-width:2px;box-shadow:0 0 10px #e8bd4540}
+.profile-name{color:#ffda65;font-size:20px;font-weight:900}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #d9ad37;border-radius:13px;background:#020817;box-shadow:0 0 16px #087cff28}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.advertiser-card{background:linear-gradient(145deg,#102e5c,#06152c);border:1px solid #d9ad37;border-radius:14px;padding:16px;margin-top:12px}
+.advertiser-link{display:inline-block;text-decoration:none;text-align:center;background:linear-gradient(110deg,#d99d18,#ffe879);color:#07152d;border:1px solid #fff0a0;border-radius:12px;padding:13px 18px;font-size:13px;font-weight:900;margin-top:10px}
+.level-name{color:#ffda65;font-size:22px;font-weight:900;margin:12px 0}
+.level-xp{color:#fff;font-size:30px;font-weight:900}
+.level-progress{height:15px;background:#020817;border:1px solid #5479a9;border-radius:20px;overflow:hidden;margin:15px 0}
+.level-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#087cff,#ffd94e);transition:width .4s}
+.level-row{background:linear-gradient(120deg,#102e5c,#06152c);border:1px solid #8c7135;padding:13px;border-radius:12px;margin:10px 0;text-align:left}
+.level-row.active{border:2px solid #ffd94e;box-shadow:0 0 12px #e9b52c45}
+.level-row.unlocked{border-color:#2eaa78}
+.level-row-title{color:#ffda65;font-weight:900}
+.level-row small{display:block;color:#bfd4f3;margin-top:5px}
+.nft-card{text-align:center}
+.nft-art{width:115px;height:115px;margin:12px auto;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(145deg,#123c76,#07152d);border:2px solid #e8bd45;box-shadow:0 0 20px #e8bd4540}
+.nft-status{color:#ffda65;font-size:12px;font-weight:900;letter-spacing:1px}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.game-card{min-width:0;background:linear-gradient(145deg,#ffe879,#d99d18);border:2px solid #fff0a0;border-radius:16px;padding:13px 9px;text-align:center;color:#071a38;box-shadow:0 0 16px #e9b52c55}
+.game-card h3{font-size:15px;margin:4px 0 8px;color:#07316b}
+.game-icon{font-size:30px;line-height:1.2;color:#07316b}
+.game-card p{font-size:11px;line-height:1.5;min-height:34px;margin:7px 0;color:#17365f}
+.game-card .game-count{font-size:13px;font-weight:900;color:#07316b;margin:7px 0}
+.game-card button{background:linear-gradient(145deg,#123c76,#071a38);color:#ffe879;border:1px solid #07316b;margin-top:6px;padding:11px 5px;font-size:11px}
+.game-card button:disabled{opacity:.5}
+.game-status{font-size:10px;line-height:1.4;color:#082b59;min-height:30px;margin-top:7px;overflow-wrap:anywhere}
+.withdraw-input{width:100%;padding:14px;border-radius:10px;border:1px solid #b98d2d;background:#06132a;color:#fff;font-size:15px;margin-top:8px}
+.withdraw-input:focus{outline:2px solid #e8bd45}
+.withdraw-label{display:block;text-align:left;color:#ffda65;font-size:12px;font-weight:900;margin-top:14px}
+@media(max-width:360px){.games-grid{gap:7px}.game-card{padding:10px 6px}.game-card h3{font-size:13px}.game-card button{font-size:10px}}
+@media(max-width:420px){
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{font-size:9px}
+}
+@media(max-width:380px){
+.logo-img{width:100px;height:100px}
+.logo{font-size:29px}
+.balance{font-size:28px}
+.feature{font-size:12px}
+.top-tools{grid-template-columns:76px 1fr 76px}
+.top-tool{font-size:10px;min-height:50px}
+.top-tool .tool-icon{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top-tools">
+<button class="top-tool" data-page="nft" type="button">
+<span class="tool-icon">💎</span>
+NFT
+</button>
+<div class="header-logo">
+<img class="logo-img" src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png" alt="HAMX Logo">
+</div>
+<button class="top-tool" data-page="level" type="button">
+<span class="tool-icon">🏆</span>
+LEVEL
+</button>
+</div>
+<div class="logo">HAMX MINING</div>
+<p>MINE • EARN • GROW</p>
+<div id="walletStatus">Wallet not connected</div>
+<div id="tonConnect"></div>
+</header>
+
+<div class="container">
+<nav>
+<button data-page="home">HOME</button>
+<button data-page="rewards">REWARDS</button>
+<button data-page="tasks">TASKS</button>
+<button data-page="withdraw">WITHDRAW</button>
+<button data-page="invite">INVITE</button>
+<button data-page="advertise">ADVERTISE</button>
+<button data-page="profile">PROFILE</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>💎 YOUR HAMX BALANCE</h2>
+<div class="balance" id="balance">0.0000</div>
+<p class="small">HAMX MINING BALANCE</p>
+<div class="status">DEMO BALANCE • NOT WITHDRAWABLE</div>
+</div>
+
+<div class="card">
+<h2>⛏️ MINING NOW</h2>
+<div id="timer" class="balance">24:00:00</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="small">MINING RATE: 100 HAMX / 24 HOURS</p>
+<button id="mineButton" type="button">⛏ START MINING</button>
+<p class="small" id="mineStatus">Ready to start mining</p>
+<div id="appMessage" class="status">Mining is ready.</div>
+</div>
+
+<div class="games-grid" aria-label="HAMX mini games">
+<div class="game-card">
+<div class="game-icon">🎡</div>
+<h3>LUCKY SPIN</h3>
+<p>Try your luck once every 24 hours and win demo points.</p>
+<div class="game-count" id="spinReward">READY TO PLAY</div>
+<button id="spinButton" type="button">SPIN NOW</button>
+<div class="game-status" id="spinStatus">One free spin every 24 hours.</div>
+</div>
+<div class="game-card">
+<div class="game-icon">🪙</div>
+<h3>COIN TAP</h3>
+<p>Tap the coin and collect 1 demo point per tap.</p>
+<div class="game-count" id="tapCount">20 / 20 TAPS LEFT TODAY</div>
+<button id="tapButton" type="button">TAP THE COIN</button>
+<div class="game-status" id="tapStatus">Your daily limit is 20 taps.</div>
+</div>
+</div>
+
+<div class="status">MINI GAMES REWARDS ARE DEMO POINTS ONLY. They are not HAMX tokens and cannot be withdrawn.</div>
+
+<div class="card" id="promotionalVideo">
+<h2>🎬 HAMX PROMOTIONAL VIDEO</h2>
+<p class="small">Discover HAMX Mining and our community.</p>
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/HHY2kEzarvo" title="HAMX Mining Promotional Video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<p class="note">Video provided by the official HAMX project.</p>
+</div>
+
+<div class="features">
+<div class="feature" data-page="home"><span>⛏️</span> Mining</div>
+<div class="feature" data-scroll="walletCard"><span>👛</span> Wallet</div>
+<div class="feature" data-page="rewards"><span>🏆</span> Rewards</div>
+<div class="feature" data-page="tasks"><span>📋</span> Daily Tasks</div>
+<div class="feature" data-page="invite"><span>👥</span> Invite Friends</div>
+<div class="feature" data-page="profile"><span>👤</span> My Profile</div>
+<div class="feature" data-page="withdraw"><span>💸</span> Withdraw</div>
+<div class="feature" id="helpButton"><span>❓</span> Help</div>
+</div>
+
+<div class="card">
+<h2>⭐ YOUR TASK POINTS</h2>
+<div class="balance" id="pointsBalance">0</div>
+<p class="small">POINTS EARNED FROM COMPLETED TASKS</p>
+<div class="status">Community tasks: rewards vary by task</div>
+</div>
+
+<div class="card">
+<h2>🏆 YOUR LEVEL XP</h2>
+<div class="level-xp" id="homeLevelXP">0 XP</div>
+<p class="small" id="homeLevelName">LEVEL 1 • BEGINNER</p>
+<button class="secondary" data-page="level" type="button">VIEW LEVEL PROGRESS</button>
+</div>
+
+<div class="card" id="walletCard">
+<h2>👛 TON WALLET</h2>
+<p class="small">Connect your Tonkeeper wallet securely using TON Connect.</p>
+<div id="walletInfo" class="status">No wallet connected</div>
+<button class="secondary" id="copyWalletAddress" type="button" disabled>COPY FULL WALLET ADDRESS</button>
+<p class="small">Your personal wallet address is shortened here. Your recovery phrase and private key are never required.</p>
+</div>
+
+<div class="card" id="tokenCard">
+<h2>💎 OFFICIAL HAMX TOKEN</h2>
+<img class="profile-photo token-logo" src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png" alt="HAMX Token Logo">
+<div class="profile-name">HAMX</div>
+<p class="small">Official HAMX Jetton on TON blockchain</p>
+<div class="status">
+<b>JETTON MASTER ADDRESS</b>
+<div class="address" id="jettonAddress"></div>
+</div>
+<button class="secondary" id="copyTokenAddress">COPY TOKEN ADDRESS</button>
+<button class="secondary" id="viewTokenButton">VIEW TOKEN ON TONVIEWER</button>
+<p class="note">The address identifies the HAMX token contract. The app does not yet read real Jetton balances or perform token transfers.</p>
+</div>
+
+<div class="card">
+<h2>🏦 HAMX PROJECT TREASURY</h2>
+<p class="small">Official public wallet address for the HAMX project treasury.</p>
+<div class="status">
+<b>HAMX TREASURY ADDRESS</b>
+<div class="address" id="treasuryAddress"></div>
+</div>
+<button class="secondary" id="copyTreasuryAddress" type="button">COPY TREASURY ADDRESS</button>
+<p class="note">This is the project treasury wallet, not the personal wallet connected by a user.</p>
+</div>
+
+<div class="card">
+<h2>🔐 WALLET ACTIVATION</h2>
+<div class="balance" style="font-size:27px">0.05 TON</div>
+<p class="small">One-time wallet activation fee.</p>
+<div class="status">Payment is disabled until a secure server verifies the real TON transaction.</div>
+<button disabled>ACTIVATION • SERVER SETUP REQUIRED</button>
+</div>
+
+<div class="card">
+<h2>💸 WITHDRAWAL</h2>
+<p class="small">Visit the Withdraw page to review eligibility and withdrawal requirements.</p>
+<button class="secondary" data-page="withdraw" type="button">OPEN WITHDRAW PAGE</button>
+</div>
+
+<div class="reward-banner" data-page="tasks">
+🎁 COMPLETE TASKS<br>
+EARN POINTS PER TASK
+</div>
+</section>
+
+<!-- WITHDRAW PAGE -->
+<section id="withdraw" class="hidden">
+<div class="card">
+<h2>💸 HAMX WITHDRAWAL</h2>
+<div class="balance" style="font-size:27px">10,000 HAMX</div>
+<p class="small">MINIMUM WITHDRAWAL AMOUNT</p>
+
+<div class="status">
+<b>WITHDRAWAL REQUIREMENTS</b><br>
+1. Minimum withdrawal: 10,000 real HAMX.<br>
+2. At least 3,000 real HAMX must be held in your connected TON wallet.<br>
+3. The 3,000 HAMX balance must remain continuously for 48 hours.<br>
+4. Your wallet and token balance must be verified securely by the server.
+</div>
+
+<div class="task">
+<b>YOUR CONNECTED WALLET</b>
+<div class="status" id="withdrawWalletStatus">Wallet not connected.</div>
+</div>
+
+<label class="withdraw-label" for="withdrawAmount">WITHDRAWAL AMOUNT (HAMX)</label>
+<input class="withdraw-input" id="withdrawAmount" type="number" min="10000" step="1" placeholder="Enter at least 10000 HAMX">
+
+<label class="withdraw-label" for="withdrawDestination">YOUR PERSONAL RECEIVING TON WALLET</label>
+<input class="withdraw-input" id="withdrawDestination" type="text" placeholder="Connect your TON wallet first" readonly>
+<p class="note">This is your own connected wallet address. It is not the HAMX project treasury address.</p>
+
+<div class="status">
+<b>HAMX PROJECT TREASURY</b>
+<div class="address" id="withdrawTreasuryAddress"></div>
+<p class="note">This is the project's payout wallet, separate from your personal receiving wallet. Never enter or share its recovery phrase or private key.</p>
+</div>
+
+<div class="status" id="withdrawStatus">
+Withdrawal requests are not active yet. Secure server verification and payout integration are required before real withdrawals can be processed.
+</div>
+
+<button id="withdrawRequestButton" type="button" disabled>WITHDRAW • SERVER SETUP REQUIRED</button>
+<p class="note">Your local mining balance and demo points are not real transferable HAMX tokens. This page will not send a transaction or charge your wallet.</p>
+</div>
+</section>
+
+<!-- TASKS PAGE -->
+<section id="tasks" class="hidden">
+<div class="card">
+<h2>📋 COMMUNITY TASKS</h2>
+<p class="small">Open an official channel, then watch a rewarded advertisement to claim the demo task reward. Each task can be claimed once on this device. Points are awarded only after the advertisement is completed successfully.</p>
+<div id="socialTasks"></div>
+<div class="status">Opening a link does not prove that you followed or subscribed. Real verification requires a backend server.</div>
+</div>
+
+<div class="card">
+<h2>📢 WATCH ADS & EARN</h2>
+<div class="task">
+<div class="task-head">
+<b>HAMX Bonus Advertisement</b>
+<span class="points">+5 DEMO POINTS</span>
+</div>
+<p class="small">Watch the rewarded advertisement until completion. The reward is added only when the advertisement confirms completion. This is a local demo-points reward, not withdrawable HAMX.</p>
+<button class="secondary" id="showAdsGram" type="button">▶ WATCH BONUS AD</button>
+<div class="status" id="adsGramStatus">The bonus advertisement is ready when available.</div>
+</div>
+
+<div class="task">
+<div class="task-head">
+<b>HAMX Advertisement</b>
+<span class="points">INTERSTITIAL AD</span>
+</div>
+<p class="small">Request an advertisement manually. An advertisement may not always be available. This advertisement does not provide points or HAMX rewards.</p>
+<button class="secondary" id="showAdexium" type="button">▶ SHOW ADVERTISEMENT</button>
+<div class="status" id="adexiumStatus">The advertisement service is ready when available.</div>
+</div>
+
+<div class="status">Demo rewards are stored on this device only. Real HAMX rewards require secure server-side verification.</div>
+</div>
+
+<div class="card">
+<h2>📅 DAILY TASKS</h2>
+<div class="task">
+<div class="task-head">
+<b>Daily HAMX Check-in</b>
+<span class="points">+10 DEMO POINTS / 24H</span>
+</div>
+<p class="small">Check in once every 24 hours to collect your daily demo points.</p>
+<button class="secondary" id="dailyCheckin" type="button">CLAIM DAILY CHECK-IN</button>
+<div class="status" id="dailyTaskStatus">Your daily check-in is ready.</div>
+</div>
+</div>
+</section>
+
+<!-- REWARDS PAGE -->
+<section id="rewards" class="hidden">
+<div class="card">
+<h2>🏆 HAMX REWARDS</h2>
+<div class="balance" id="rewardsPoints">0</div>
+<p class="small">TOTAL TASK POINTS</p>
+<div class="task">🎁 Daily Mining Rewards <span class="points">100 HAMX / 24h</span></div>
+<div class="task">⭐ Community Rewards <span class="points">5–20 demo points / task</span></div>
+<div class="task">🏅 Special Event Rewards <span class="points">Coming soon</span></div>
+<div class="status">Demo points and mining balance are stored locally on this device. Secure server accounts are required for withdrawals.</div>
+</div>
+</section>
+
+<!-- INVITE PAGE -->
+<section id="invite" class="hidden">
+<div class="card">
+<h2>👥 INVITE FRIENDS</h2>
+<p>Grow the HAMX community!</p>
+<div class="task">
+<b>YOUR REFERRAL LINK</b>
+<p class="small">Share HAMX Mining with your friends and invite them to join the community.</p>
+<div class="status address" id="inviteLink">Your referral link will appear here.</div>
+<button id="shareButton" type="button">📤 SHARE HAMX</button>
+<div class="status" id="inviteStatus">Share the project with your friends.</div>
+</div>
+</div>
+</section>
+
+<!-- ADVERTISE PAGE -->
+<section id="advertise" class="hidden">
+<div class="card">
+<h2>📢 ADVERTISE WITH HAMX</h2>
+<p class="small">Promote your project to the HAMX Mining community.</p>
+<div class="advertiser-card">
+<h2>HAMX COMMUNITY</h2>
+<p class="small">Reach our growing community through official HAMX channels.</p>
+<a class="advertiser-link" href="https://t.me/HAMX_Mining_Official" target="_blank" rel="noopener noreferrer">CONTACT HAMX</a>
+</div>
+<div class="status">Advertising campaigns and paid placements are subject to availability and approval.</div>
+</div>
+</section>
+
+<!-- PROFILE PAGE -->
+<section id="profile" class="hidden">
+<div class="card">
+<h2>👤 MY PROFILE</h2>
+<img class="profile-photo" id="profilePhoto" src="https://raw.githubusercontent.com/HannibalSaim/HAMX_Mining_/main/7c1683de-6ee1-4e8c-b1a0-42934d680527.png" alt="HAMX Official Profile">
+<div class="profile-name" id="profileName">Hannibal Saim</div>
+<p class="small" id="profileUsername">@HAMX_Mining_Bot</p>
+<div class="status" id="profileStatus">Official HAMX Mining project profile.</div>
+<div class="status" id="profileWalletStatus">Wallet not connected</div>
+</div>
+<div class="card">
+<h2>💎 YOUR MINING ACCOUNT</h2>
+<div class="task">HAMX Balance <span class="points" id="profileBalance">0 HAMX</span></div>
+<div class="task">Task Points <span class="points" id="profilePoints">0</span></div>
+<div class="task">Level <span class="points" id="profileLevel">LEVEL 1</span></div>
+</div>
+</section>
+
+<!-- LEVEL PAGE -->
+<section id="level" class="hidden">
+<div class="card">
+<h2>🏆 HAMX LEVEL SYSTEM</h2>
+<div class="level-name" id="currentLevelName">LEVEL 1 • BEGINNER</div>
+<div class="level-xp" id="levelXP">0 XP</div>
+<p class="small">YOUR EXPERIENCE POINTS</p>
+<div class="level-progress">
+<div class="level-progress-bar" id="levelProgressBar"></div>
+</div>
+<p class="small" id="levelProgressText">0 XP</p>
+<div class="status" id="levelNextReward">Keep mining and completing tasks to grow your level.</div>
+<div id="levelList"></div>
+</div>
+</section>
+
+<!-- NFT PAGE -->
+<section id="nft" class="hidden">
+<div class="card nft-card">
+<h2>💎 HAMX NFT COLLECTION</h2>
+<div class="nft-art">💎</div>
+<div class="nft-status">HAMX DIGITAL COLLECTIBLES</div>
+<p class="small">Discover future HAMX digital collectibles and community rewards.</p>
+<div class="status">NFT collection and marketplace features are not active yet.</div>
+<button type="button" disabled>COMING SOON</button>
+</div>
+</section>
+
+<!-- COMMUNITY PAGE -->
+<section id="community" class="hidden">
+<div class="card">
+<h2>🌐 HAMX COMMUNITY</h2>
+<p class="small">Follow the official HAMX Mining channels.</p>
+<div class="social-grid">
+
+<a class="social-link telegram" href="https://t.me/+1JTdpUQ2lnBlNDE0" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" fill="#27a7e7" aria-hidden="true">
+<path d="M21.8 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5L20.4 3c.9-.3 1.7.2 1.4 1.3z"/>
+</svg>
+</span>
+Telegram
+</a>
+
+<a class="social-link x-social" href="https://x.com/HAMX_Mining" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+<path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.4L5.4 22H2.2l7.3-8.4L1.7 2h6.5l4.5 6.8L18.9 2zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20z"/>
+</svg>
+</span>
+X / Twitter
+</a>
+
+<a class="social-link youtube" href="https://www.youtube.com/@HANNIBALSAIM" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/>
+<path d="M10 8.5 16 12l-6 3.5z" fill="#ffffff"/>
+</svg>
+</span>
+YouTube
+</a>
+
+<a class="social-link instagram" href="https://www.instagram.com/hamxmining2026/" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="#e84a91" stroke-width="2">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r="1" fill="#e84a91" stroke="none"/>
+</svg>
+</span>
+Instagram
+</a>
+
+<a class="social-link facebook" href="https://www.facebook.com/share/1een2j5Sf6/" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true">
+<path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12"/>
+</svg>
+</span>
+Facebook
+</a>
+
+</div>
+</div>
+</section>
+
+<footer>
+<b>HAMX MINING</b><br>
+MINE • EARN • GROW<br>
+Community-driven project on TON blockchain.
+</footer>
+</div><script>"use strict";
+
+/* ==========================================
+   HAMX MINING - APPLICATION CONFIGURATION
+========================================== */
+
+const HAMX_TOKEN_ADDRESS =
+"EQAP1TfcAcXUXofZaurLyV4RFSFqOa5u3uVJ8lH2C2reAezj";
+
+const HAMX_TREASURY_ADDRESS =
+"UQCCUZlNXEmfDhls7G5dAxB3bN2sLFJ45Wuc3DJ791GNSQpI";
+
+const HAMX_PRIVATE_TELEGRAM =
+"https://t.me/+1JTdpUQ2lnBlNDE0";
+
+const ADSGRAM_BLOCK_ID = "67437";
+
+const ADEXIUM_WIDGET_ID =
+"aeb1bba6-7f71-4104-a04c-ddb733555ffd";
+
+const DAILY_REWARD = 100;
+const CYCLE_MS = 24 * 60 * 60 * 1000;
+
+const STORAGE = {
+ balance: "hamx_balance",
+ miningStart: "hamx_mining_start",
+ miningEnd: "hamx_mining_end",
+ miningBase: "hamx_mining_base",
+ miningXPClaimed: "hamx_mining_xp_claimed",
+ points: "hamx_task_points",
+ xp: "hamx_level_xp",
+ claimed: "hamx_claimed_tasks",
+ opened: "hamx_opened_tasks",
+ daily: "hamx_daily_checkin",
+ ad: "hamx_ad_points",
+ adTime: "hamx_ad_time",
+ spinTime: "hamx_spin_time",
+ taps: "hamx_taps",
+ tapsDate: "hamx_taps_date"
+};
+
+let connectedWalletAddress = "";
+
+/* ==========================================
+   STORAGE HELPERS
+========================================== */
+
+function storageGet(key, fallback = null){
+ try{
+  const value = localStorage.getItem(key);
+  return value === null ? fallback : value;
+ }catch(error){
+  return fallback;
+ }
+}
+
+function storageSet(key, value){
+ try{
+  localStorage.setItem(key, String(value));
+  return true;
+ }catch(error){
+  console.warn("HAMX storage error:", error);
+  return false;
+ }
+}
+
+function storageNumber(key, fallback = 0){
+ const value = Number(storageGet(key, fallback));
+ return Number.isFinite(value) ? value : fallback;
+}
+
+function storageArray(key){
+ try{
+  const value = JSON.parse(storageGet(key, "[]"));
+  return Array.isArray(value) ? value : [];
+ }catch(error){
+  return [];
+ }
+}
+
+function save(){
+ storageSet(STORAGE.balance, storageNumber(STORAGE.balance));
+ storageSet(STORAGE.points, storageNumber(STORAGE.points));
+ storageSet(STORAGE.xp, storageNumber(STORAGE.xp));
+}
+
+function formatNumber(value, digits = 4){
+ return Number(value || 0).toLocaleString("en-US",{
+  minimumFractionDigits:digits,
+  maximumFractionDigits:digits
+ });
+}
+
+function shortenAddress(address){
+ if(!address) return "";
+ if(address.length <= 18) return address;
+ return address.slice(0,9) + "..." + address.slice(-8);
+}
+
+async function copyText(text, successMessage){
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const input = document.createElement("textarea");
+   input.value = text;
+   input.style.position = "fixed";
+   input.style.opacity = "0";
+   document.body.appendChild(input);
+   input.select();
+
+   const copied = document.execCommand("copy");
+   input.remove();
+
+   if(!copied) throw new Error("Copy failed");
+  }
+
+  showMessage(successMessage);
+ }catch(error){
+  console.warn("HAMX copy error:",error);
+  showMessage("Unable to copy. Please select and copy the address manually.");
+ }
+}
+
+function showMessage(message){
+ const element = document.getElementById("appMessage");
+ if(element) element.textContent = message;
+}
+
+function setStatus(id, message){
+ const element = document.getElementById(id);
+ if(element) element.textContent = message;
+}
+
+function getTelegram(){
+ return window.Telegram && window.Telegram.WebApp
+  ? window.Telegram.WebApp
+  : null;
+}
+
+function openTelegramLink(url){
+ const tg = getTelegram();
+
+ if(tg && typeof tg.openTelegramLink === "function"){
+  tg.openTelegramLink(url);
+ }else{
+  window.open(url,"_blank","noopener,noreferrer");
+ }
+}
+
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
+
+const PAGE_IDS = [
+ "home",
+ "tasks",
+ "rewards",
+ "withdraw",
+ "invite",
+ "advertise",
+ "profile",
+ "level",
+ "nft",
+ "community"
+];
+
+function showPage(pageId){
+ if(!PAGE_IDS.includes(pageId)) return;
+
+ PAGE_IDS.forEach(id=>{
+  const page = document.getElementById(id);
+  if(page) page.classList.toggle("hidden",id !== pageId);
+ });
+
+ if(pageId === "withdraw"){
+  updateWithdrawWallet();
+ }
+
+ if(pageId === "level"){
+  updateLevel();
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showPage(button.dataset.page);
+ });
+});
+
+document.querySelectorAll("[data-scroll]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const target = document.getElementById(button.dataset.scroll);
+
+  if(target){
+   showPage("home");
+
+   setTimeout(()=>{
+    target.scrollIntoView({
+     behavior:"smooth",
+     block:"center"
+    });
+   },100);
+  }
+ });
+});
+
+/* ==========================================
+   TASK CONFIGURATION
+========================================== */
+
+const TASKS = [
+ {
+  id:"youtube",
+  title:"Subscribe to HAMX YouTube",
+  description:"Visit the official HAMX YouTube channel.",
+  points:5,
+  url:"https://www.youtube.com/@HANNIBALSAIM",
+  icon:"youtube"
+ },
+ {
+  id:"telegram",
+  title:"Join HAMX Telegram",
+  description:"Visit the official HAMX Telegram community.",
+  points:5,
+  url:HAMX_PRIVATE_TELEGRAM,
+  icon:"telegram"
+ },
+ {
+  id:"x",
+  title:"Follow HAMX on X",
+  description:"Visit the official HAMX X account.",
+  points:10,
+  url:"https://x.com/HAMX_Mining",
+  icon:"x"
+ },
+ {
+  id:"instagram",
+  title:"Follow HAMX Instagram",
+  description:"Visit the official HAMX Instagram account.",
+  points:10,
+  url:"https://www.instagram.com/hamxmining2026/",
+  icon:"instagram"
+ },
+ {
+  id:"facebook",
+  title:"Follow HAMX Facebook",
+  description:"Visit the official HAMX Facebook page.",
+  points:10,
+  url:"https://www.facebook.com/share/1een2j5Sf6/",
+  icon:"facebook"
+ }
+];
+
+function taskIcon(type){
+ const icons = {
+  youtube:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5 16 12l-6 3.5z" fill="#fff"/></svg>`,
+  telegram:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#27a7e7" d="M21.8 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5L20.4 3c.9-.3 1.7.2 1.4 1.3z"/></svg>`,
+  x:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.4L5.4 22H2.2l7.3-8.4L1.7 2h6.5l4.5 6.8L18.9 2zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20z"/></svg>`,
+  instagram:`<svg viewBox="0 0 24 24" fill="none" stroke="#e84a91" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e84a91" stroke="none"/></svg>`,
+  facebook:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12"/></svg>`
+ };
+
+ return icons[type] || "";
+}
+
+/* ==========================================
+   RENDER TASKS
+========================================== */
+
+function renderTasks(){
+ const container = document.getElementById("socialTasks");
+ if(!container) return;
+
+ const claimedTasks = storageArray(STORAGE.claimed);
+ const openedTasks = storageArray(STORAGE.opened);
+
+ container.innerHTML = "";
+
+ TASKS.forEach(task=>{
+  const isClaimed = claimedTasks.includes(task.id);
+  const isOpened = openedTasks.includes(task.id);
+
+  const card = document.createElement("div");
+  card.className = "task";
+
+  const head = document.createElement("div");
+  head.className = "task-head";
+
+  const title = document.createElement("b");
+  title.textContent = task.title;
+
+  const points = document.createElement("span");
+  points.className = "points";
+  points.textContent = "+" + task.points + " DEMO POINTS";
+
+  head.append(title,points);
+
+  const description = document.createElement("p");
+  description.className = "small";
+  description.textContent = task.description;
+
+  const openButton = document.createElement("button");
+  openButton.type = "button";
+  openButton.className = "secondary";
+  openButton.innerHTML =
+   `<span class="social-icon">${taskIcon(task.icon)}</span> OPEN OFFICIAL PAGE`;
+
+  openButton.addEventListener("click",()=>{
+   const currentOpened = storageArray(STORAGE.opened);
+
+   if(!currentOpened.includes(task.id)){
+    currentOpened.push(task.id);
+   }
+
+   storageSet(STORAGE.opened,JSON.stringify(currentOpened));
+
+   if(task.url.includes("t.me/")){
+    openTelegramLink(task.url);
+   }else{
+    const openedWindow = window.open(
+     task.url,
+     "_blank",
+     "noopener,noreferrer"
+    );
+
+    if(!openedWindow){
+     showMessage("Allow pop-ups to open the task link, then try again.");
+    }
+   }
+
+   renderTasks();
+  });
+
+  const claimButton = document.createElement("button");
+  claimButton.type = "button";
+  claimButton.textContent = isClaimed
+   ? "✓ CLAIMED"
+   : isOpened
+    ? "CLAIM REWARD"
+    : "OPEN PAGE FIRST";
+
+  claimButton.disabled = isClaimed || !isOpened;
+
+  claimButton.addEventListener("click",()=>{
+   claimTask(task.id);
+  });
+
+  card.append(head,description,openButton,claimButton);
+  container.appendChild(card);
+ });
+
+ updatePoints();
+}
+
+/* ==========================================
+   TASK REWARDS
+========================================== */
+
+function claimTask(taskId){
+ const task = TASKS.find(item=>item.id === taskId);
+ if(!task) return;
+
+ const claimed = storageArray(STORAGE.claimed);
+
+ if(claimed.includes(taskId)){
+  showMessage("This task has already been claimed.");
+  return;
+ }
+
+ if(typeof window.showHAMXRewardedAd !== "function"){
+  showMessage("Rewarded advertisement is not available.");
+  return;
+ }
+
+ window.showHAMXRewardedAd(()=>{
+  const latestClaimed = storageArray(STORAGE.claimed);
+
+  if(latestClaimed.includes(taskId)) return;
+
+  latestClaimed.push(taskId);
+  storageSet(STORAGE.claimed,JSON.stringify(latestClaimed));
+
+  storageSet(
+   STORAGE.points,
+   storageNumber(STORAGE.points) + task.points
+  );
+
+  addXP(task.points);
+  renderTasks();
+  updatePoints();
+
+  showMessage("Demo task reward added successfully.");
+ });
+}
+
+/* ==========================================
+   POINTS AND PROFILE
+========================================== */
+
+function updatePoints(){
+ const points = storageNumber(STORAGE.points);
+
+ const elements = [
+  "rewardsPoints",
+  "profilePoints",
+  "pointsBalance"
+ ];
+
+ elements.forEach(id=>{
+  const element = document.getElementById(id);
+  if(element) element.textContent = formatNumber(points,0);
+ });
+}
+
+function updateProfile(){
+ const balance = storageNumber(STORAGE.balance);
+
+ const balanceElement =
+  document.getElementById("profileBalance");
+
+ if(balanceElement){
+  balanceElement.textContent =
+   formatNumber(balance,4) + " HAMX";
+ }
+
+ updatePoints();
+
+ const walletStatus =
+  document.getElementById("profileWalletStatus");
+
+ if(walletStatus){
+  walletStatus.textContent = connectedWalletAddress
+   ? "Connected wallet: " + shortenAddress(connectedWalletAddress)
+   : "Wallet not connected";
+ }
+}
+
+/* ==========================================
+   EXPERIENCE AND LEVEL SYSTEM - UPDATED
+========================================== */
+
+const LEVELS = [
+ {level:1,name:"BEGINNER",xp:0},
+ {level:2,name:"EXPLORER",xp:500},
+ {level:3,name:"MINER",xp:1500},
+ {level:4,name:"BUILDER",xp:3500},
+ {level:5,name:"HAMX LEGEND",xp:7500}
+];
+
+function addXP(amount){
+ const value = Number(amount);
+
+ if(!Number.isFinite(value) || value <= 0){
+  return;
+ }
+
+ const current = Math.max(0,storageNumber(STORAGE.xp));
+ storageSet(STORAGE.xp,current + value);
+ updateLevel();
+}
+
+function updateLevel(){
+ const xp = Math.max(0,storageNumber(STORAGE.xp));
+
+ let currentIndex = 0;
+
+ LEVELS.forEach((level,index)=>{
+  if(xp >= level.xp){
+   currentIndex = index;
+  }
+ });
+
+ const currentLevel = LEVELS[currentIndex];
+ const nextLevel = LEVELS[currentIndex + 1] || null;
+
+ const name = document.getElementById("currentLevelName");
+ const xpElement = document.getElementById("levelXP");
+ const progress = document.getElementById("levelProgressBar");
+ const progressText = document.getElementById("levelProgressText");
+ const nextReward = document.getElementById("levelNextReward");
+ const list = document.getElementById("levelList");
+ const profileLevel = document.getElementById("profileLevel");
+
+ const homeXP = document.getElementById("homeLevelXP");
+ const homeName = document.getElementById("homeLevelName");
+
+ const levelLabel =
+  "LEVEL " + currentLevel.level + " • " + currentLevel.name;
+
+ if(name){
+  name.textContent = levelLabel;
+ }
+
+ if(xpElement){
+  xpElement.textContent = formatNumber(xp,0) + " XP";
+ }
+
+ if(profileLevel){
+  profileLevel.textContent =
+   "LEVEL " + currentLevel.level + " • " + currentLevel.name;
+ }
+
+ if(homeXP){
+  homeXP.textContent = formatNumber(xp,0) + " XP";
+ }
+
+ if(homeName){
+  homeName.textContent = levelLabel;
+ }
+
+ if(nextLevel){
+  const range = nextLevel.xp - currentLevel.xp;
+  const earned = xp - currentLevel.xp;
+  const percent = Math.max(
+   0,
+   Math.min(100,(earned / range) * 100)
+  );
+
+  if(progress){
+   progress.style.width = percent + "%";
+  }
+
+  if(progressText){
+   progressText.textContent =
+    formatNumber(xp,0) + " / " +
+    formatNumber(nextLevel.xp,0) + " XP";
+  }
+
+  if(nextReward){
+   const remaining = Math.max(0,nextLevel.xp - xp);
+
+   nextReward.textContent =
+    "Next level: " + nextLevel.name +
+    " — " + formatNumber(nextLevel.xp,0) +
+    " XP. You need " + formatNumber(remaining,0) +
+    " more XP.";
+  }
+ }else{
+  if(progress){
+   progress.style.width = "100%";
+  }
+
+  if(progressText){
+   progressText.textContent = "MAXIMUM LEVEL • 7,500 XP";
+  }
+
+  if(nextReward){
+   nextReward.textContent =
+    "Congratulations! You reached HAMX LEGEND, the highest available level.";
+  }
+ }
+
+ if(list){
+  list.innerHTML = "";
+
+  LEVELS.forEach((level,index)=>{
+   const item = document.createElement("div");
+
+   const unlocked = xp >= level.xp;
+   const active = index === currentIndex;
+
+   item.className =
+    "level-row" +
+    (active ? " active" : "") +
+    (unlocked ? " unlocked" : "");
+
+   const title = document.createElement("div");
+   title.className = "level-row-title";
+
+   title.textContent =
+    (active ? "✓ CURRENT LEVEL — " :
+     unlocked ? "✓ UNLOCKED — " : "🔒 LOCKED — ") +
+    "LEVEL " + level.level + " • " + level.name;
+
+   const detail = document.createElement("small");
+   detail.textContent =
+    formatNumber(level.xp,0) + " XP required";
+
+   item.append(title,detail);
+   list.appendChild(item);
+  });
+ }
+}/* ==========================================
+   DAILY CHECK-IN
+========================================== */
+
+function dailyCheckin(){
+ const now = Date.now();
+ const last = storageNumber(STORAGE.daily);
+
+ const button = document.getElementById("dailyCheckin");
+
+ if(last && now - last < CYCLE_MS){
+  const remaining = CYCLE_MS - (now - last);
+
+  setStatus(
+   "dailyTaskStatus",
+   "Next check-in available in " +
+   Math.ceil(remaining / 3600000) + " hours."
+  );
+
+  return;
+ }
+
+ storageSet(STORAGE.daily,now);
+ storageSet(
+  STORAGE.points,
+  storageNumber(STORAGE.points) + 10
+ );
+
+ addXP(10);
+ updatePoints();
+
+ setStatus(
+  "dailyTaskStatus",
+  "+10 demo points collected successfully."
+ );
+
+ if(button) button.disabled = true;
+}
+
+/* ==========================================
+   BONUS REWARDED AD
+========================================== */
+
+let adsGramController = null;
+
+function initializeAdsGram(){
+ if(typeof window.Adsgram === "undefined"){
+  setStatus(
+   "adsGramStatus",
+   "Advertisement service is not available right now."
+  );
+  return;
+ }
+
+ try{
+  adsGramController = window.Adsgram.init({
+   blockId: ADSGRAM_BLOCK_ID
+  });
+
+  setStatus(
+   "adsGramStatus",
+   "Rewarded advertisement is ready when available."
+  );
+ }catch(error){
+  console.warn("AdsGram initialization error:",error);
+
+  setStatus(
+   "adsGramStatus",
+   "Advertisement service could not be initialized."
+  );
+ }
+}
+
+async function showBonusAd(){
+ if(!adsGramController){
+  showMessage("Rewarded advertisement is not available.");
+  return;
+ }
+
+ const now = Date.now();
+ const last = storageNumber(STORAGE.adTime);
+
+ if(last && now - last < CYCLE_MS){
+  const hours = Math.ceil((CYCLE_MS - (now-last)) / 3600000);
+  setStatus("adsGramStatus","Try again in " + hours + " hours.");
+  return;
+ }
+
+ const button = document.getElementById("showAdsGram");
+ if(button) button.disabled = true;
+
+ setStatus("adsGramStatus","Loading advertisement...");
+
+ try{
+  const result = await adsGramController.show();
+
+  if(result && result.done === true){
+   storageSet(STORAGE.adTime,Date.now());
+   storageSet(
+    STORAGE.points,
+    storageNumber(STORAGE.points) + 5
+   );
+
+   addXP(5);
+   updatePoints();
+
+   setStatus(
+    "adsGramStatus",
+    "+5 demo points added after advertisement completion."
+   );
+  }else{
+   setStatus(
+    "adsGramStatus",
+    "Advertisement was not completed. No points awarded."
+   );
+  }
+ }catch(error){
+  console.warn("AdsGram playback error:",error);
+
+  setStatus(
+   "adsGramStatus",
+   "Advertisement unavailable or not completed."
+  );
+ }finally{
+  if(button) button.disabled = false;
+ }
+}
+
+/* ==========================================
+   ADEXIUM INTERSTITIAL
+========================================== */
+
+let adexiumInstance = null;
+
+function initializeAdexium(){
+ try{
+  if(typeof window.AdexiumWidget === "undefined"){
+   setStatus(
+    "adexiumStatus",
+    "Advertisement service is not available."
+   );
+   return;
+  }
+
+  adexiumInstance = new window.AdexiumWidget({
+   wid: ADEXIUM_WIDGET_ID,
+   adFormat: "interstitial"
+  });
+
+  if(typeof adexiumInstance.autoMode === "function"){
+   adexiumInstance.autoMode();
+  }
+
+  setStatus(
+   "adexiumStatus",
+   "Advertisement service is ready when available."
+  );
+ }catch(error){
+  console.warn("Adexium initialization error:",error);
+
+  setStatus(
+   "adexiumStatus",
+   "Advertisement service could not be initialized."
+  );
+ }
+}
+
+/* ==========================================
+   MINING SYSTEM
+========================================== */
+
+function initializeMining(){
+ const start = storageNumber(STORAGE.miningStart);
+ const end = storageNumber(STORAGE.miningEnd);
+
+ if(start > 0 && end > start){
+  updateMining();
+  return;
+ }
+
+ storageSet(STORAGE.miningStart,0);
+ storageSet(STORAGE.miningEnd,0);
+ storageSet(
+  STORAGE.miningBase,
+  storageNumber(STORAGE.balance)
+ );
+
+ updateMining();
+}
+
+function startMining(){
+ const now = Date.now();
+
+ const start = storageNumber(STORAGE.miningStart);
+ const end = storageNumber(STORAGE.miningEnd);
+
+ if(start > 0 && end > now){
+  showMessage("Mining is already active.");
+  updateMining();
+  return;
+ }
+
+ const currentBalance = storageNumber(STORAGE.balance);
+
+ storageSet(STORAGE.miningBase,currentBalance);
+ storageSet(STORAGE.miningStart,now);
+ storageSet(STORAGE.miningEnd,now + CYCLE_MS);
+
+ updateMining();
+
+ showMessage("Mining started successfully! Your 24-hour cycle has begun.");
+}
+
+function updateMining(){
+ const now = Date.now();
+
+ const start = storageNumber(STORAGE.miningStart);
+ const end = storageNumber(STORAGE.miningEnd);
+ const base = storageNumber(STORAGE.miningBase);
+
+ const timer = document.getElementById("timer");
+ const progressBar = document.getElementById("bar");
+ const mineButton = document.getElementById("mineButton");
+ const mineStatus = document.getElementById("mineStatus");
+
+ let earned = 0;
+ let remaining = CYCLE_MS;
+ let progress = 0;
+ let active = false;
+ let completed = false;
+
+ if(start > 0 && end > start){
+
+  if(now < end){
+   active = true;
+
+   const elapsed = Math.max(0,now - start);
+   remaining = end - now;
+
+   earned = DAILY_REWARD * (elapsed / CYCLE_MS);
+   progress = Math.min(100,(elapsed / CYCLE_MS) * 100);
+
+  }else{
+   completed = true;
+   remaining = 0;
+   earned = DAILY_REWARD;
+   progress = 100;
+
+   // Give mining XP only once for this completed cycle.
+   const claimedMiningStart =
+    storageNumber(STORAGE.miningXPClaimed);
+
+   if(claimedMiningStart !== start){
+    storageSet(STORAGE.miningXPClaimed,start);
+    addXP(100);
+   }
+  }
+
+ }else{
+  remaining = CYCLE_MS;
+ }
+
+ // Update the local demo mining balance.
+ const balance = base + earned;
+
+ storageSet(STORAGE.balance,balance);
+
+ const balanceElement = document.getElementById("balance");
+
+ if(balanceElement){
+  balanceElement.textContent = formatNumber(balance,4);
+ }
+
+ const profileBalance = document.getElementById("profileBalance");
+
+ if(profileBalance){
+  profileBalance.textContent =
+   formatNumber(balance,4) + " HAMX";
+ }
+
+ if(timer){
+  if(completed){
+   timer.textContent = "00:00:00";
+  }else{
+   const hours = Math.floor(remaining / 3600000);
+   const minutes = Math.floor((remaining % 3600000) / 60000);
+   const seconds = Math.floor((remaining % 60000) / 1000);
+
+   timer.textContent =
+    String(hours).padStart(2,"0") + ":" +
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+  }
+ }
+
+ if(progressBar){
+  progressBar.style.width = progress + "%";
+ }
+
+ if(mineButton){
+  mineButton.disabled = active;
+
+  if(active){
+   mineButton.textContent = "⛏ MINING IN PROGRESS";
+  }else if(completed){
+   mineButton.textContent = "⛏ START NEW MINING";
+  }else{
+   mineButton.textContent = "⛏ START MINING";
+  }
+ }
+
+ if(mineStatus){
+  if(active){
+   mineStatus.textContent =
+    "Mining is active. Your balance is increasing.";
+  }else if(completed){
+   mineStatus.textContent =
+    "+100 HAMX demo balance and +100 XP earned. Start a new cycle!";
+  }else{
+   mineStatus.textContent =
+    "Ready to start mining.";
+  }
+ }
+}
+
+const miningButton = document.getElementById("mineButton");
+
+if(miningButton){
+ miningButton.addEventListener("click",startMining);
+}
+
+/* ==========================================
+   LUCKY SPIN
+========================================== */
+
+function luckySpin(){
+ const now = Date.now();
+ const last = storageNumber(STORAGE.spinTime);
+
+ if(last && now-last < CYCLE_MS){
+  showMessage("Lucky Spin is available once every 24 hours.");
+  return;
+ }
+
+ storageSet(STORAGE.spinTime,now);
+
+ const reward = Math.floor(Math.random()*5)+1;
+
+ storageSet(
+  STORAGE.points,
+  storageNumber(STORAGE.points)+reward
+ );
+
+ addXP(reward);
+ updatePoints();
+
+ showMessage("You won " + reward + " demo points!");
+}
+
+/* ==========================================
+   COIN TAP
+========================================== */
+
+function coinTap(){
+ const today = new Date().toISOString().slice(0,10);
+ const savedDate = storageGet(STORAGE.tapsDate,"");
+
+ let taps = storageNumber(STORAGE.taps);
+
+ if(savedDate !== today){
+  taps = 0;
+  storageSet(STORAGE.tapsDate,today);
+ }
+
+ if(taps >= 100){
+  showMessage("Daily tap limit reached. Come back tomorrow.");
+  return;
+ }
+
+ taps++;
+ storageSet(STORAGE.taps,taps);
+
+ storageSet(
+  STORAGE.points,
+  storageNumber(STORAGE.points)+1
+ );
+
+ addXP(1);
+ updatePoints();
+
+ const tapCount = document.getElementById("tapCount");
+ if(tapCount) tapCount.textContent = taps + " / 100";
+
+ showMessage("+1 demo point!");
+}
+
+/* ==========================================
+   INVITATION
+========================================== */
+
+function initializeInvite(){
+ const tg = getTelegram();
+
+ const botLink =
+  "https://t.me/HAMX_Mining_Bot/hamxmining2026";
+
+ const userId =
+  tg && tg.initDataUnsafe && tg.initDataUnsafe.user
+   ? tg.initDataUnsafe.user.id
+   : "";
+
+ const referral =
+  userId
+   ? botLink + "?startapp=" + encodeURIComponent(userId)
+   : botLink;
+
+ const element = document.getElementById("inviteLink");
+ if(element) element.textContent = referral;
+}
+
+async function shareInvite(){
+ const element = document.getElementById("inviteLink");
+ const link = element ? element.textContent : "";
+
+ if(!link || link.includes("will appear")){
+  showMessage("Referral link is not ready.");
+  return;
+ }
+
+ const text =
+  "Join HAMX Mining — Mine • Earn • Grow!\n" + link;
+
+ if(navigator.share){
+  try{
+   await navigator.share({
+    title:"HAMX Mining",
+    text:text,
+    url:link
+   });
+
+   setStatus("inviteStatus","Share window opened.");
+  }catch(error){
+   if(error.name !== "AbortError"){
+    showMessage("Unable to share the link.");
+   }
+  }
+ }else{
+  await copyText(link,"Referral link copied.");
+ }
+}
+
+/* ==========================================
+   WITHDRAW PAGE - SAFE PLACEHOLDER
+========================================== */
+
+function updateWithdrawWallet(){
+ const wallet = document.getElementById("withdrawDestination");
+ const status = document.getElementById("withdrawWalletStatus");
+
+ if(wallet){
+  wallet.value = connectedWalletAddress || "";
+ }
+
+ if(status){
+  status.textContent = connectedWalletAddress
+   ? "Connected personal wallet: " + shortenAddress(connectedWalletAddress)
+   : "Connect your personal TON wallet first.";
+ }
+}
+
+function handleWithdrawRequest(){
+ const amountElement = document.getElementById("withdrawAmount");
+
+ const amount = amountElement
+  ? Number(amountElement.value)
+  : 0;
+
+ if(!connectedWalletAddress){
+  showMessage("Connect your personal TON wallet first.");
+  return;
+ }
+
+ if(!Number.isFinite(amount) || amount < 10000){
+  showMessage("Minimum withdrawal request is 10,000 HAMX.");
+  return;
+ }
+
+ showMessage(
+  "Withdrawals are not active yet. Secure server verification and real HAMX payout integration are required."
+ );
+}
+
+/* ==========================================
+   TON CONNECT
+========================================== */
+
+let tonConnectUI = null;
+
+async function initializeTonConnect(){
+ if(typeof window.TonConnectUI === "undefined"){
+  console.warn("TON Connect SDK is unavailable.");
+  return;
+ }
+
+ try{
+  tonConnectUI = new window.TonConnectUI({
+   manifestUrl:
+    "https://hannibalsaim.github.io/HAMX_Mining_/tonconnect_manifest.json",
+   buttonRootId:"ton-connect"
+  });
+
+  tonConnectUI.onStatusChange(wallet=>{
+   connectedWalletAddress =
+    wallet && wallet.account
+     ? wallet.account.address
+     : "";
+
+   updateWalletDisplay();
+   updateProfile();
+   updateWithdrawWallet();
+  });
+
+  const currentWallet = tonConnectUI.wallet;
+
+  if(currentWallet && currentWallet.account){
+   connectedWalletAddress = currentWallet.account.address;
+  }
+
+  updateWalletDisplay();
+  updateProfile();
+  updateWithdrawWallet();
+
+ }catch(error){
+  console.warn("TON Connect initialization error:",error);
+ }
+}
+
+function updateWalletDisplay(){
+ const status = document.getElementById("walletStatus");
+
+ if(status){
+  status.textContent = connectedWalletAddress
+   ? "WALLET CONNECTED: " + shortenAddress(connectedWalletAddress)
+   : "WALLET NOT CONNECTED";
+ }
+
+ const profileStatus =
+  document.getElementById("profileWalletStatus");
+
+ if(profileStatus){
+  profileStatus.textContent = connectedWalletAddress
+   ? "Connected wallet: " + shortenAddress(connectedWalletAddress)
+   : "Wallet not connected";
+ }
+}
+
+/* ==========================================
+   EVENT LISTENERS
+========================================== */
+
+const bonusButton = document.getElementById("showAdsGram");
+if(bonusButton){
+ bonusButton.addEventListener("click",showBonusAd);
+}
+
+const adexiumButton = document.getElementById("showAdexium");
+if(adexiumButton){
+ adexiumButton.addEventListener("click",()=>{
+  if(adexiumInstance){
+   showMessage("Advertisement request sent.");
+  }else{
+   showMessage("Advertisement service is not available.");
+  }
+ });
+}
+
+const dailyButton = document.getElementById("dailyCheckin");
+if(dailyButton){
+ dailyButton.addEventListener("click",dailyCheckin);
+}
+
+const shareButton = document.getElementById("shareButton");
+if(shareButton){
+ shareButton.addEventListener("click",shareInvite);
+}
+
+const withdrawButton =
+ document.getElementById("withdrawRequestButton");
+
+if(withdrawButton){
+ withdrawButton.addEventListener("click",handleWithdrawRequest);
+}
+
+const copyTokenButton =
+ document.getElementById("copyTokenAddress");
+
+if(copyTokenButton){
+ copyTokenButton.addEventListener("click",()=>{
+  copyText(HAMX_TOKEN_ADDRESS,"HAMX token address copied.");
+ });
+}
+
+const copyTreasuryButton =
+ document.getElementById("copyTreasuryAddress");
+
+if(copyTreasuryButton){
+ copyTreasuryButton.addEventListener("click",()=>{
+  copyText(HAMX_TREASURY_ADDRESS,"Treasury address copied.");
+ });
+}
+
+const spinButton = document.getElementById("spinButton");
+if(spinButton){
+ spinButton.addEventListener("click",luckySpin);
+}
+
+const tapButton = document.getElementById("tapButton");
+if(tapButton){
+ tapButton.addEventListener("click",coinTap);
+}
+
+/* ==========================================
+   APPLICATION INITIALIZATION
+========================================== */
+
+function initializeApp(){
+ const tg = getTelegram();
+
+ if(tg){
+  try{
+   tg.ready();
+   tg.expand();
+  }catch(error){
+   console.warn("Telegram WebApp initialization error:",error);
+  }
+ }
+
+ initializeMining();
+ renderTasks();
+ updatePoints();
+ updateLevel();
+ updateProfile();
+ initializeInvite();
+
+ initializeAdsGram();
+ initializeAdexium();
+ initializeTonConnect();
+
+ updateMining();
+
+ setInterval(updateMining,1000);
+
+ setInterval(()=>{
+  updatePoints();
+  updateLevel();
+  updateProfile();
+ },5000);
+}
+
+if(document.readyState === "loading"){
+ document.addEventListener("DOMContentLoaded",initializeApp);
+}else{
+ initializeApp();
+}
+
+</script>
+</body>
+</html>
