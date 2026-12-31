@@ -1,0 +1,13 @@
+{
+  "name": "hamx-withdraw",
+  "version": "1.0.0",
+  "description": "HAMX Mining withdrawal authentication function",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}
